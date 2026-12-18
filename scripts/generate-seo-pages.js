@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { buildLandingPages } = require('./seo-landing');
+const { newsletterSection } = require('./newsletter-embed');
 
 const root = path.resolve(__dirname, '..');
 const SITE = 'https://latinlaunchpad.com';
@@ -375,6 +376,9 @@ function renderPage(page) {
     return `<a href="${esc(crumb.href || '/')}">${esc(crumb.name)}</a>`;
   }).join('<span aria-hidden="true"> / </span>');
   const bodyClass = page.bodyClass ? ` class="${esc(page.bodyClass)}"` : '';
+  const newsletter = GUIDE_LINKS.some(([href]) => href === `/${page.relPath}`)
+    ? newsletterSection({ privacyHref: '/privacy.html#newsletter' })
+    : '';
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -426,7 +430,7 @@ function renderPage(page) {
       <nav class="crumbs" aria-label="Breadcrumb">${visibleCrumbs}</nav>
       ${page.kicker ? `<span class="section-kicker">${esc(page.kicker)}</span>` : ''}
       <h1>${esc(page.title)}</h1>
-      ${page.body}
+      ${page.body}${newsletter}
     </main>
     <footer class="site-footer">
       <p><strong>Latin Launchpad</strong><span>Independent Latin practice for grades 3–8.</span><span>Latin Launchpad is a course on <a href="https://schoollaunch.org/" target="_blank" rel="noopener">School Launch</a>. Read the authors in the <a href="https://classicslaunch.org/">Classics Library</a>.</span></p>
