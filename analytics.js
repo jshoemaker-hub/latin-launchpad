@@ -126,7 +126,7 @@
     button.className = 'analytics-preferences-button';
     button.textContent = 'Analytics choices';
     bindPreferencesButton(button);
-    const nav = document.querySelector('.site-footer nav');
+    const nav = document.querySelector('.site-footer-about-nav') || document.querySelector('.site-footer nav');
     if (nav) nav.appendChild(button);
     else (document.querySelector('.site-footer') || document.body).appendChild(button);
   }
