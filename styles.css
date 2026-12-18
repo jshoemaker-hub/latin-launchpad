@@ -5629,7 +5629,7 @@ main:focus {
 .newsletter-signup {
   max-width: 760px;
   margin-top: 32px;
-  padding: 28px 28px 20px;
+  padding: 28px;
   border: 1px solid var(--border);
   border-radius: 18px;
   background: var(--card);
@@ -5653,32 +5653,19 @@ main:focus {
   max-width: 62ch;
 }
 
-/* The embed reserves about 80px of empty space above and below the field.
-   Show the field, and let the card padding be the space around it. */
-.newsletter-signup > div {
-  height: 67px;
-  margin-top: 8px !important;
-  overflow: hidden;
-}
-
-.newsletter-signup iframe {
-  display: block;
-  margin-top: -72px;
+.newsletter-signup .newsletter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  color: #fff;
+  text-decoration: none;
 }
 
 @media (max-width: 640px) {
   .newsletter-signup {
     margin-top: 28px;
-    padding: 22px 16px 14px;
-  }
-}
-
-@media (max-width: 480px) {
-  /* Beehiiv keeps an 80px inset, which crushes the field in a narrow card.
-     Lay the form out wider and clip that inset so the field stays readable. */
-  .newsletter-signup iframe {
-    width: 420px !important;
-    margin-left: -72px;
+    padding: 22px 16px;
   }
 }
 

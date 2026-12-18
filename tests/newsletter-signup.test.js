@@ -7,7 +7,8 @@ const { generate } = require('../scripts/generate-seo-pages.js');
 const {
   NEWSLETTER_HEADING,
   NEWSLETTER_DESCRIPTION,
-  NEWSLETTER_SCRIPT,
+  NEWSLETTER_HREF,
+  NEWSLETTER_BUTTON,
   newsletterSection
 } = require('../scripts/newsletter-embed.js');
 
@@ -34,15 +35,22 @@ function sliceBetween(source, startMarker, endMarker) {
   return source.slice(start, end);
 }
 
-test('the beehiiv loader snippet is the publisher embed, used on the landing view only', () => {
-  assert.equal(
-    NEWSLETTER_SCRIPT,
-    '<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="5eb8ee92-14dc-45e1-a11e-0721d627f005"></script>'
-  );
+function assertNativeButton(html, label) {
+  assert.ok(html.includes(NEWSLETTER_BUTTON), label);
+  assert.match(html, /href="https:\/\/subscribe-forms\.beehiiv\.com\/5eb8ee92-14dc-45e1-a11e-0721d627f005"/, label);
+  assert.match(html, /target="_blank"/, label);
+  assert.match(html, /rel="noopener"/, label);
+  assert.match(html, /Subscribe — it's free/, label);
+  assert.equal(html.includes('loader.js'), false, label);
+  assert.equal(html.includes('data-beehiiv-form'), false, label);
+}
+
+test('the signup is a native beehiiv link on the landing view only', () => {
+  assert.equal(NEWSLETTER_HREF, 'https://subscribe-forms.beehiiv.com/5eb8ee92-14dc-45e1-a11e-0721d627f005');
   const index = read('index.html');
   const welcome = sliceBetween(index, 'id="welcomePage"', 'id="homePage"');
   assert.equal((index.match(/subscribe-forms\.beehiiv\.com/g) || []).length, 1);
-  assert.ok(welcome.includes(NEWSLETTER_SCRIPT));
+  assertNativeButton(welcome, 'welcome');
   assert.ok(welcome.includes(NEWSLETTER_HEADING));
   assert.ok(welcome.includes(NEWSLETTER_DESCRIPTION));
   assert.match(welcome, /class="newsletter-signup no-print"/);
@@ -55,6 +63,7 @@ test('the beehiiv loader snippet is the publisher embed, used on the landing vie
   });
   assert.equal(read('flashcards.html').includes('beehiiv'), false);
   assert.equal(read('contact.html').includes('beehiiv'), false);
+  assert.equal(read('index.html').includes('loader.js'), false);
 });
 
 test('guide pages carry the signup and study pages do not', () => {
@@ -63,8 +72,9 @@ test('guide pages carry the signup and study pages do not', () => {
   const expected = newsletterSection({ privacyHref: '/privacy.html#newsletter' }).trim();
   GUIDE_PAGES.forEach((name) => {
     const html = fs.readFileSync(path.join(dir, name), 'utf8');
-    assert.equal((html.match(/data-beehiiv-form=/g) || []).length, 1, name);
+    assert.equal((html.match(/subscribe-forms\.beehiiv\.com/g) || []).length, 1, name);
     assert.ok(html.includes(expected), name);
+    assertNativeButton(html, name);
     assert.ok(html.includes('class="newsletter-signup no-print"'), name);
   });
   [
@@ -80,17 +90,20 @@ test('guide pages carry the signup and study pages do not', () => {
   });
 });
 
-test('privacy pages disclose the beehiiv signup and keep it off advertising', () => {
+test('privacy pages disclose the external beehiiv signup and keep it off advertising', () => {
   const privacy = read('privacy.html');
   const school = read('school-privacy.html');
   [privacy, school].forEach((html) => {
     assert.match(html, /beehiiv/);
     assert.match(html, /Students under 13/);
     assert.match(html, /not used for advertising|not for advertising/i);
+    assert.match(html, /new tab/);
+    assert.match(html, /does not load (third-party scripts from beehiiv|beehiiv scripts)/);
+    assert.match(html, /(does not set third-party cookies|set beehiiv cookies)/);
   });
   assert.match(privacy, /id="newsletter"/);
   assert.match(privacy, /free sample unit/);
-  assert.match(privacy, /cookie in this browser/);
+  assert.equal(privacy.includes('cookie in this browser'), false);
   assert.match(school, /<strong>beehiiv:<\/strong>/);
   assert.match(school, /Optional email updates/);
 });

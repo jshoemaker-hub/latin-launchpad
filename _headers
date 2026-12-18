@@ -4,7 +4,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com https://subscribe-forms.beehiiv.com; connect-src 'self' https://*.supabase.co https://*.supabase.net https://*.google-analytics.com https://*.analytics.google.com https://subscribe-forms.beehiiv.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com; font-src 'self'; frame-src 'self' https://subscribe-forms.beehiiv.com; frame-ancestors 'none'; form-action 'self';
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.supabase.co https://*.supabase.net https://*.google-analytics.com https://*.analytics.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com; font-src 'self'; frame-ancestors 'none'; form-action 'self';
 
 /
   Cache-Control: public, max-age=0, must-revalidate
