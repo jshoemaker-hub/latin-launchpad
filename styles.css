@@ -5626,6 +5626,30 @@ main:focus {
   font-size: 1.45rem;
 }
 
+.newsletter-signup {
+  max-width: 720px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.newsletter-signup h2 {
+  margin: 0 0 8px;
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.newsletter-signup > p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.newsletter-signup .collection-notice {
+  margin: 0 0 14px;
+  max-width: 62ch;
+}
+
 .course-overview p,
 .course-overview li {
   color: var(--muted);

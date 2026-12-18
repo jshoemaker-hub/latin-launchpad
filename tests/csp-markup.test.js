@@ -55,4 +55,8 @@ test('content security policy pins script sources and sets base-uri', () => {
   assert.doesNotMatch(headers, /cdn\.jsdelivr\.net/);
   assert.doesNotMatch(headers, /script-src[^;]*unsafe-inline/);
   assert.match(headers, /script-src 'self'/);
+  assert.match(headers, /script-src[^;]*https:\/\/subscribe-forms\.beehiiv\.com/);
+  assert.match(headers, /connect-src[^;]*https:\/\/subscribe-forms\.beehiiv\.com/);
+  assert.match(headers, /frame-src[^;]*'self'/);
+  assert.match(headers, /frame-src[^;]*https:\/\/subscribe-forms\.beehiiv\.com/);
 });
