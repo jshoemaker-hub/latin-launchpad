@@ -7,6 +7,7 @@ const path = require('path');
 const vm = require('vm');
 const { buildLandingPages } = require('./seo-landing');
 const { newsletterSection } = require('./newsletter-embed');
+const { siteFooter } = require('./site-footer');
 
 const root = path.resolve(__dirname, '..');
 const SITE = 'https://latinlaunchpad.com';
@@ -370,7 +371,6 @@ function renderPage(page) {
     const current = href === `/${page.relPath}` ? ' aria-current="page"' : '';
     return `<a href="${href}"${current}>${label}</a>`;
   }).join('\n          ');
-  const guides = GUIDE_LINKS.map(([href, label]) => `<a href="${href}">${label}</a>`).join('\n        ');
   const visibleCrumbs = trail.map((crumb, index) => {
     if (index === trail.length - 1) return `<span>${esc(crumb.name)}</span>`;
     return `<a href="${esc(crumb.href || '/')}">${esc(crumb.name)}</a>`;
@@ -432,21 +432,7 @@ function renderPage(page) {
       <h1>${esc(page.title)}</h1>
       ${page.body}${newsletter}
     </main>
-    <footer class="site-footer">
-      <p><strong>Latin Launchpad</strong><span>Independent Latin practice for grades 3–8.</span><span>Latin Launchpad is a course on <a href="https://schoollaunch.org/" target="_blank" rel="noopener">School Launch</a>. Read the authors in the <a href="https://classicslaunch.org/">Classics Library</a>.</span></p>
-      <nav aria-label="Footer links">
-        <a href="/">Practice</a>
-        <a href="/topics/index.html">Topics</a>
-        ${guides}
-        <a href="/about.html">About</a>
-        <a href="/parents-teachers.html">For Parents / Teachers</a>
-        <a href="/flashcards.html">Flashcards</a>
-        <a href="/privacy.html">Privacy</a>
-        <a href="/terms.html">Terms</a>
-        <a href="/contact.html">Contact</a>
-        <button type="button" class="analytics-preferences-button">Analytics choices</button>
-      </nav>
-    </footer>
+    ${siteFooter({ prefix: '/' })}
   </div>
 </body>
 </html>

@@ -86,8 +86,24 @@
     .btn-sm { min-height: 36px; }
     main { width: 100%; max-width: 480px; }
     .back-link { color: #1d4ed8; font-weight: 700; }
-    .flashcards-footer { width: 100%; max-width: 480px; margin-top: 18px; color: #4b5563; font-size: 0.9rem; }
-    .flashcards-footer a, .flashcards-footer button { color: #1d4ed8; min-height: 24px; }
+    .site-footer { width: 100%; max-width: 960px; margin-top: 28px; padding-top: 18px; border-top: 1px solid #d9e2f2; color: #4b5563; font-size: 0.9rem; display: grid; gap: 22px; }
+    .site-footer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 18px; }
+    .site-footer-col { display: grid; gap: 6px; align-content: start; }
+    .site-footer-col h2 { margin: 0 0 4px; color: #1a1a1a; font-size: 0.95rem; }
+    .site-footer a, .site-footer button { color: #1d4ed8; min-height: 24px; }
+    .site-footer button { display: inline-flex; justify-self: start; width: auto; padding: 4px 0; background: none; border: 0; font: inherit; text-align: left; text-decoration: underline; cursor: pointer; }
+    .site-footer-newsletter p { margin: 0; line-height: 1.5; }
+    .site-footer-newsletter .collection-notice { font-size: 0.82rem; }
+    .site-footer-newsletter .collection-notice a, .site-footer-brand a { display: inline; min-height: 0; padding: 0; }
+    .site-footer-newsletter .newsletter-button { display: inline-flex; justify-self: start; align-items: center; margin-top: 8px; min-height: 44px; padding: 10px 16px; border-radius: 999px; background: #4f46e5; color: #fff; font-weight: 700; text-decoration: none; }
+    .site-footer-brand { display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid #d9e2f2; }
+    .site-footer-brand p, .site-summary { margin: 0; line-height: 1.5; }
+    .site-footer-brand p { display: grid; gap: 4px; }
+    .site-footer-brand strong { color: #1a1a1a; }
+    @media (max-width: 800px) { .site-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .site-footer-grid { grid-template-columns: 1fr; } }
+    body:has(#screenCard.active) .site-footer,
+    body:has(#screenAudio.active) .site-footer { display: none; }
     .analytics-consent { width: 100%; max-width: 480px; margin-bottom: 12px; padding: 12px; background: #fff; border: 1px solid #cbd7ee; border-radius: 12px; }
     .analytics-consent[hidden] { display: none !important; }
     .analytics-consent p { margin-top: 4px; }
@@ -302,6 +318,7 @@
       .screen { display: none !important; max-width: 100%; }
       #screenReport { display: block !important; }
       .no-print { display: none !important; }
+      .site-footer { display: none !important; }
       .card { box-shadow: none; border: 1px solid #e5e7eb; }
     }
 .skip-link { position: absolute; top: 8px; left: 8px; z-index: 1000; padding: 10px 14px; border-radius: 8px; background: #172033; color: #fff; font-weight: 800; text-decoration: none; transform: translateY(-160%); }
@@ -655,12 +672,47 @@ main:focus { outline: none; }
 
 
 </main>
-<footer class="flashcards-footer">
-  <a href="/">Latin Launchpad</a>
-  <a href="/start-here.html">Start here</a>
-  <a href="/latin-vocabulary.html">Vocabulary lists</a>
-  <a href="/latin-in-10-minutes.html">10 minutes a day</a>
-  <button type="button" class="analytics-preferences-button">Analytics choices</button>
+<footer class="site-footer" aria-label="Site information">
+  <div class="site-footer-grid">
+    <nav class="site-footer-col" aria-labelledby="footerStudyTitle">
+      <h2 id="footerStudyTitle">Study</h2>
+      <a href="/">Practice</a>
+      <a href="/flashcards.html">Flashcards</a>
+      <a href="/topics/index.html">Topics</a>
+      <a href="/#/check">Check a completion code</a>
+    </nav>
+    <nav class="site-footer-col" aria-labelledby="footerGuidesTitle">
+      <h2 id="footerGuidesTitle">Guides</h2>
+      <a href="/start-here.html">Start here</a>
+      <a href="/latin-by-grade.html">Latin by grade</a>
+      <a href="/latin-vocabulary.html">Vocabulary lists</a>
+      <a href="/latin-grammar.html">Grammar basics</a>
+      <a href="/latin-prayers.html">Prayers and hymns</a>
+      <a href="/first-100-latin-words.html">First 100 words</a>
+      <a href="/latin-in-10-minutes.html">10 minutes a day</a>
+    </nav>
+    <nav class="site-footer-col site-footer-about-nav" aria-labelledby="footerAboutTitle">
+      <h2 id="footerAboutTitle">About &amp; Privacy</h2>
+      <a href="/about.html">About</a>
+      <a href="/parents-teachers.html">For Parents / Teachers</a>
+      <a href="/school-privacy.html">School Privacy</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/contact.html">Contact</a>
+      <button type="button" class="analytics-preferences-button">Analytics choices</button>
+    </nav>
+    <div class="site-footer-col site-footer-newsletter no-print">
+      <h2 id="footerNewsletterTitle">Newsletter</h2>
+      <p>A free sample unit and updates for parents and teachers.</p>
+      <p class="collection-notice">Students under 13 should not enter an email address. <a href="/privacy.html#newsletter">How this signup is handled</a>.</p>
+      <a class="newsletter-button" href="https://subscribe-forms.beehiiv.com/5eb8ee92-14dc-45e1-a11e-0721d627f005" target="_blank" rel="noopener">Subscribe — it's free</a>
+    </div>
+  </div>
+  <div class="site-footer-brand">
+    <p><strong>Latin Launchpad</strong><span>Independent Latin practice for home and school.</span></p>
+    <p class="site-summary">Latin Launchpad is free Latin practice for grades 3–8, organized as Years 1–4 (Year 1 = grade 3, Year 2 = grade 4, Year 3 = grade 5, Year 4A–4C = grades 6–8). Students review vocabulary, noun and verb endings, short grammar checks, common Latin phrases, illustrated stories, and quizzes they can repeat at their own pace.</p>
+    <p class="site-summary"><span>Latin Launchpad is a course on <a href="https://schoollaunch.org/" target="_blank" rel="noopener">School Launch</a>, a classical Christian learning site.</span></p>
+  </div>
 </footer>
 <script defer src="assignment-links.js"></script>
 <script defer src="word-banks.js"></script>
